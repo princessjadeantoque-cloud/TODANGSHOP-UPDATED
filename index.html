@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Todang Shop – Motorcycle Parts, Oils & Riding Gear, Davao City</title>
+    <meta name="claude:search" content="Online storefront for Todang Shop, a motorcycle parts store in Davao City. Browse oils, spark plugs, brake pads, helmets and accessories, check out for pickup or delivery, and earn rider reward points. Includes customer, staff and admin logins. Clean white and black design with small orange accents.">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --o: #ff6a00;
+            --bg: #fff;
+            --bg2: #f5f5f4;
+            --tx: #111;
+            --mu: #6b6b6b;
+            --ln: #e4e4e2;
+            --bk: #0e0e0e;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top,0px);
+            padding-bottom: env(safe-area-inset-bottom,0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                color-scheme: light
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top,0px)
+        }
+
+        body {
+            margin: 0;
+            font: 14px/1.5 Inter,system-ui,sans-serif;
+            color: var(--tx);
+            background: var(--bg)
+        }
+
+        h1, h2, h3, .h {
+            font-family: 'Barlow Condensed',Impact,sans-serif;
+            letter-spacing: .02em;
+            text-transform: uppercase;
+            margin: 0
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            background: none
+        }
+
+        .w {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .tk {
+            background: var(--bk);
+            color: #d8d8d8;
+            font-size: 12px;
+            padding: 7px 0
+        }
+
+            .tk .w {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                flex-wrap: wrap
+            }
+
+            .tk b {
+                color: var(--o)
+            }
+
+        header {
+            position: sticky;
+            top: env(safe-area-inset-top,0px);
+            z-index: 30;
+            background: #fff;
+            border-bottom: 1px solid var(--ln)
+        }
+
+        .hb {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 12px
+        }
+
+        .lg {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer
+        }
+
+            .lg i {
+                width: 34px;
+                height: 34px;
+                background: var(--bk);
+                color: #fff;
+                display: grid;
+                place-items: center;
+                font: 700 20px 'Barlow Condensed';
+                font-style: normal;
+                border-bottom: 3px solid var(--o)
+            }
+
+            .lg b {
+                font: 700 24px 'Barlow Condensed';
+                letter-spacing: .04em
+            }
+
+            .lg small {
+                display: block;
+                font-size: 10px;
+                color: var(--mu);
+                margin-top: -4px
+            }
+
+        nav {
+            display: flex;
+            gap: 2px
+        }
+
+            nav button {
+                padding: 8px 12px;
+                font-weight: 500;
+                color: #444;
+                border-bottom: 2px solid transparent
+            }
+
+                nav button:hover {
+                    color: #000
+                }
+
+                nav button.on {
+                    color: #000;
+                    border-color: var(--o);
+                    font-weight: 600
+                }
+
+        .ra {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .ib {
+            position: relative;
+            border: 1px solid var(--ln);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            background: #fff
+        }
+
+            .ib:hover {
+                border-color: #000
+            }
+
+        .ct {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            background: var(--o);
+            color: #fff;
+            font-size: 11px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center
+        }
+
+        .btn {
+            background: var(--bk);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600
+        }
+
+            .btn:hover {
+                background: #2a2a2a
+            }
+
+            .btn.o {
+                background: var(--o)
+            }
+
+                .btn.o:hover {
+                    background: #e65f00
+                }
+
+            .btn.g {
+                background: #fff;
+                color: #000;
+                border: 1px solid #cfcfcd
+            }
+
+                .btn.g:hover {
+                    border-color: #000;
+                    background: #fff
+                }
+
+            .btn.sm {
+                padding: 6px 12px;
+                font-size: 12px
+            }
+
+            .btn:disabled {
+                background: #ccc;
+                cursor: not-allowed
+            }
+
+        .mob {
+            display: none
+        }
+
+        .hero {
+            background: var(--bk);
+            color: #fff
+        }
+
+            .hero .w {
+                display: grid;
+                grid-template-columns: 1.1fr .9fr;
+                gap: 40px;
+                align-items: center;
+                padding-top: 56px;
+                padding-bottom: 56px
+            }
+
+            .hero h1 {
+                font-size: 68px;
+                line-height: .95
+            }
+
+                .hero h1 em {
+                    color: var(--o);
+                    font-style: normal
+                }
+
+            .hero p {
+                color: #bdbdbd;
+                max-width: 520px
+            }
+
+            .hero img {
+                width: 100%;
+                aspect-ratio: 4/3;
+                object-fit: cover;
+                border-radius: 4px
+            }
+
+        .st {
+            display: flex;
+            gap: 32px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #2c2c2c
+        }
+
+            .st b {
+                font: 700 28px 'Barlow Condensed'
+            }
+
+            .st small {
+                display: block;
+                color: #999;
+                font-size: 12px
+            }
+
+        .sec {
+            padding: 48px 0
+        }
+
+        .sh {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--ln);
+            padding-bottom: 12px
+        }
+
+            .sh h2 {
+                font-size: 32px
+            }
+
+            .sh small {
+                color: var(--o);
+                font-weight: 700;
+                letter-spacing: .12em;
+                text-transform: uppercase;
+                font-size: 11px;
+                display: block
+            }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 18px
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px
+        }
+
+        .g2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .cat {
+            border: 1px solid var(--ln);
+            padding: 22px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: .15s
+        }
+
+            .cat:hover {
+                border-color: #000;
+                transform: translateY(-2px)
+            }
+
+            .cat b {
+                font: 700 20px 'Barlow Condensed';
+                text-transform: uppercase;
+                display: block
+            }
+
+            .cat span {
+                color: var(--mu);
+                font-size: 12px
+            }
+
+        .card {
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            transition: .15s
+        }
+
+            .card:hover {
+                border-color: #000
+            }
+
+            .card .im {
+                position: relative;
+                aspect-ratio: 4/3;
+                background: var(--bg2)
+            }
+
+            .card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block
+            }
+
+        .tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 3px;
+            border: 1px solid var(--ln)
+        }
+
+        .stk {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 3px;
+            background: #111;
+            color: #fff
+        }
+
+            .stk.lo {
+                background: var(--o)
+            }
+
+            .stk.no {
+                background: #b00020
+            }
+
+        .cb {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1
+        }
+
+            .cb h3 {
+                font: 600 15px Inter;
+                text-transform: none;
+                letter-spacing: 0;
+                line-height: 1.3
+            }
+
+            .cb p {
+                margin: 0;
+                color: var(--mu);
+                font-size: 12px;
+                flex: 1
+            }
+
+        .pr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--ln);
+            padding-top: 10px;
+            margin-top: 4px
+        }
+
+            .pr b {
+                font: 700 22px 'Barlow Condensed'
+            }
+
+        .mu {
+            color: var(--mu);
+            font-size: 12px
+        }
+
+        .box {
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            padding: 20px;
+            background: #fff
+        }
+
+        .dk {
+            background: var(--bk);
+            color: #fff;
+            border-color: var(--bk)
+        }
+
+        .bar {
+            background: var(--bg2);
+            border: 1px solid var(--ln);
+            border-radius: 6px;
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 18px 0
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cfcfcd;
+            border-radius: 6px;
+            background: #fff
+        }
+
+            input:focus, select:focus, textarea:focus {
+                outline: 2px solid #000;
+                outline-offset: -1px
+            }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333
+        }
+
+        .f {
+            margin-bottom: 12px
+        }
+
+        .ov {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: auto;
+            padding: 30px 14px
+        }
+
+            .ov.r {
+                justify-content: flex-end;
+                padding: 0
+            }
+
+        .dr {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column
+        }
+
+        .md {
+            background: #fff;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: auto
+        }
+
+        .mh {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--ln);
+            background: var(--bk);
+            color: #fff
+        }
+
+            .mh h3 {
+                font-size: 22px
+            }
+
+            .mh button {
+                color: #fff;
+                font-size: 22px;
+                line-height: 1
+            }
+
+        .mb {
+            padding: 20px
+        }
+
+        .li {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--ln);
+            align-items: center
+        }
+
+            .li img {
+                width: 56px;
+                height: 56px;
+                object-fit: cover;
+                border-radius: 4px
+            }
+
+        .q {
+            display: inline-flex;
+            border: 1px solid #cfcfcd;
+            border-radius: 4px
+        }
+
+            .q button {
+                padding: 2px 9px
+            }
+
+        .opt {
+            border: 1px solid #cfcfcd;
+            border-radius: 6px;
+            padding: 14px;
+            cursor: pointer;
+            display: block;
+            margin-bottom: 10px
+        }
+
+            .opt.on {
+                border-color: #000;
+                box-shadow: inset 0 0 0 1px #000
+            }
+
+        .stp {
+            display: flex;
+            gap: 18px;
+            font-size: 12px;
+            margin-bottom: 18px;
+            color: var(--mu)
+        }
+
+            .stp b {
+                color: #000;
+                border-bottom: 2px solid var(--o)
+            }
+
+        .tg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            background: #111;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 6px;
+            border-left: 4px solid var(--o);
+            max-width: 320px
+        }
+
+            .tg.er {
+                border-color: #e33
+            }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--mu);
+            padding: 8px;
+            border-bottom: 2px solid #000
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid var(--ln);
+            vertical-align: middle
+        }
+
+        .tb {
+            display: flex;
+            gap: 6px;
+            border-bottom: 1px solid var(--ln);
+            margin: 18px 0
+        }
+
+            .tb button {
+                padding: 9px 16px;
+                font-weight: 600;
+                color: var(--mu);
+                border-bottom: 2px solid transparent
+            }
+
+                .tb button.on {
+                    color: #000;
+                    border-color: var(--o)
+                }
+
+        .bd {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 10px;
+            background: var(--bg2);
+            border: 1px solid var(--ln)
+        }
+
+            .bd.ok {
+                background: #111;
+                color: #fff;
+                border-color: #111
+            }
+
+            .bd.or {
+                background: #fff1e6;
+                color: #b84a00;
+                border-color: #ffd2ad
+            }
+
+        .pb {
+            height: 8px;
+            background: #e8e8e6;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+            .pb i {
+                display: block;
+                height: 100%;
+                background: var(--o)
+            }
+
+        footer {
+            background: var(--bk);
+            color: #aaa;
+            margin-top: 40px;
+            padding: 40px 0 20px;
+            font-size: 13px
+        }
+
+            footer h4 {
+                color: #fff;
+                font: 600 16px 'Barlow Condensed';
+                text-transform: uppercase;
+                margin: 0 0 10px
+            }
+
+            footer button {
+                color: #aaa;
+                display: block;
+                padding: 2px 0
+            }
+
+                footer button:hover {
+                    color: #fff
+                }
+
+        .fg {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+            gap: 30px
+        }
+
+        @media(max-width:860px) {
+            nav, .hide {
+                display: none
+            }
+
+            .mob {
+                display: block
+            }
+
+            .hero .w, .g2, .fg {
+                grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+                font-size: 48px
+            }
+
+            .g4 {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .g3 {
+                grid-template-columns: 1fr
+            }
+
+            .bar {
+                grid-template-columns: 1fr
+            }
+
+            .tk .w span:last-child {
+                display: none
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const peso=n=>'₱'+Math.round(n).toLocaleString();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P0=[
+{id:'p1',name:'Motul 7100 4T 10W40 Fully Synthetic (1L)',category:'Oil & Fluids',price:680,stock:24,rating:4.9,reviewsCount:128,compatibleBrands:['Honda','Yamaha','Suzuki','Kawasaki'],image:'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=600&q=80',description:'100% synthetic 4-stroke lubricant with Ester technology for shear resistance and engine protection.'},
+{id:'p2',name:'NGK Iridium IX Spark Plug CPR8EAIX-9',category:'Engine Parts',price:390,stock:18,rating:4.8,reviewsCount:94,compatibleBrands:['Honda','Yamaha'],image:'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80',description:'High-performance spark plug for sharper throttle response and efficient ignition.'},
+{id:'p3',name:'EVO Modular Helmet Dual Visor (ECE Certified)',category:'Safety Gear',price:2850,stock:8,rating:4.9,reviewsCount:210,compatibleBrands:['All Brands'],image:'https://i.postimg.cc/bNMbtDkJ/27983e4e-1908-454f-bee4-8a324858e9ee.jpg?auto=format&fit=crop&w=600&q=80',description:'ECE-approved modular helmet with inner sun visor and emergency release pads.'},
+{id:'p4',name:'RCB Alloy Handle Grip Set HG55',category:'Accessories',price:450,stock:15,rating:4.7,reviewsCount:76,compatibleBrands:['Honda','Yamaha','Suzuki','Kawasaki'],image:'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80',description:'Ergonomic non-slip rubber with CNC aluminum accents for comfortable handlebar control.'},
+{id:'p5',name:'Brembo Premium Brake Pad Set (Front)',category:'Engine Parts',price:850,stock:4,rating:4.9,reviewsCount:52,compatibleBrands:['Yamaha','Kawasaki'],image:'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80',description:'High-friction organic compound with progressive braking power and thermal stability.'},
+{id:'p6',name:'Yamalube AT 20W-40 4-Stroke Scooter Oil',category:'Oil & Fluids',price:240,stock:35,rating:4.6,reviewsCount:180,compatibleBrands:['Yamaha'],image:'https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&w=600&q=80',description:'Formulated for automatic scooters to keep fuel efficiency and clutch performance steady.'},
+{id:'p7',name:'Pro-Biker Full Finger Touchscreen Riding Gloves',category:'Safety Gear',price:380,stock:20,rating:4.5,reviewsCount:64,compatibleBrands:['All Brands'],image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',description:'Knuckle guards, breathable mesh and conductive fingertips for touch devices.'},
+{id:'p8',name:'KOSO Digital Voltmeter (Waterproof)',category:'Accessories',price:520,stock:2,rating:4.8,reviewsCount:41,compatibleBrands:['Honda','Yamaha','Suzuki','Kawasaki'],image:'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80',description:'Compact LED battery voltage monitor that warns the rider when battery level dips.'}];
+const U0=[
+{id:'u1',role:'admin',username:'admin',password:'todang123',name:'Store Owner',phone:'',points:0},
+{id:'u2',role:'staff',username:'staff',password:'staff123',name:'Counter Staff',phone:'',points:0},
+{id:'u3',role:'customer',username:'rider',password:'rider123',name:'Demo Rider',phone:'09171234567',points:150}];
+const TS=[['Mark V.','Honda Click Rider','Legit ang Motul oil at spark plugs nila. Order sa hapon, delivered agad kinabukasan sa Davao. May points pa!'],['Jerome K.','Yamaha NMAX Owner','Very accommodating ang staff. Maganda ang Rider Rewards, malaki rin ang discount sa susunod na bili.'],['Rico D.','Motovlogger','Kumpleto palagi ang pyesa at accessories. Madaling gamitin ang online ordering nila.']];
+const ST=['Pending','Confirmed','Preparing','Ready for Pickup','Out for Delivery','Completed'];
+let S={products:ld('td_p',P0),orders:ld('td_o',[]),users:ld('td_u',U0),me:ld('td_me',null),tab:'home',cart:[],coupon:null,q:'',cat:'All',brand:'All',sort:'featured',drawer:false,modal:null,lmode:'login',step:1,ful:'pickup',del:'standard',pay:'cod',info:{},last:null,atab:'inv',ofil:'All',edit:null,toast:null};
+const save=()=>{sv('td_p',S.products);sv('td_o',S.orders);sv('td_u',S.users);sv('td_me',S.me)};
+const me=()=>S.users.find(u=>u.id===S.me)||null;
+const isStaff=()=>{const u=me();return u&&(u.role==='admin'||u.role==='staff')};
+const tier=p=>p>=300?{n:'Master Tuner',next:500}:p>=100?{n:'Pro Street',next:300}:{n:'Rookie Rider',next:100};
+function toast(m,e){S.toast={m,e};draw();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;draw()},3200)}
+const sub=()=>S.cart.reduce((a,i)=>a+i.price*i.quantity,0);
+const rawFee=()=>S.ful==='pickup'?0:S.del==='express'?150:80;
+const disc=()=>{const c=S.coupon;if(!c)return 0;return c.type==='flat'?Math.min(sub(),c.v):c.type==='pct'?Math.round(sub()*c.v/100):0};
+const fee=()=>S.coupon&&S.coupon.type==='free'?0:rawFee();
+const total=()=>Math.max(0,sub()-disc()+fee());
+const earn=()=>Math.floor(total()/100);
+function applyCoupon(code){code=(code||'').trim().toUpperCase();const u=me();const pts=u?u.points:0;
+ if(code==='TODANG100'){if(sub()<300)return toast('Minimum order of ₱300 required for TODANG100',1);S.coupon={code,type:'flat',v:100,label:'₱100 off'}}
+ else if(code==='FREEDEL'){S.coupon={code,type:'free',label:'Free delivery'};if(S.ful==='pickup')return toast('FREEDEL is applied. It only takes effect on delivery orders.')}
+ else if(code==='RIDER5'){if(pts<100)return toast('RIDER5 unlocks at 100 points (Pro Street)',1);S.coupon={code,type:'pct',v:5,label:'5% member discount'}}
+ else if(code==='TUNER10'){if(pts<300)return toast('TUNER10 unlocks at 300 points (Master Tuner)',1);S.coupon={code,type:'pct',v:10,label:'10% Master Tuner discount'}}
+ else return toast('Invalid or expired promo code',1);
+ toast('Promo '+code+' applied')}
+function addCart(id){const p=S.products.find(x=>x.id===id);if(!p||p.stock<=0)return toast('This item is out of stock',1);
+ const c=S.cart.find(x=>x.id===id);if(c){if(c.quantity>=p.stock)return toast('Only '+p.stock+' in stock',1);c.quantity++}else S.cart.push({...p,quantity:1});toast('Added to cart: '+p.name)}
+function qty(id,d){const c=S.cart.find(x=>x.id===id),p=S.products.find(x=>x.id===id);const n=c.quantity+d;if(n<=0)S.cart=S.cart.filter(x=>x.id!==id);else if(n>p.stock)return toast('Maximum stock reached',1);else c.quantity=n;draw()}
+const filtered=()=>S.products.filter(p=>{const q=S.q.toLowerCase();return(!q||(p.name+p.description+p.category).toLowerCase().includes(q))&&(S.cat==='All'||p.category===S.cat)&&(S.brand==='All'||p.compatibleBrands.includes(S.brand)||p.compatibleBrands.includes('All Brands'))}).sort((a,b)=>S.sort==='price-low'?a.price-b.price:S.sort==='price-high'?b.price-a.price:S.sort==='rating'?b.rating-a.rating:0);
+
+/* ---------- views ---------- */
+function card(p){const s=p.stock>5?'Stock: '+p.stock:p.stock>0?'Low stock ('+p.stock+')':'Out of stock';
+return `<div class="card"><div class="im"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='https://placehold.co/400x300/f5f5f4/111?text=Todang+Shop'"><span class="tag">${esc(p.category)}</span><span class="stk ${p.stock<=0?'no':p.stock<=5?'lo':''}">${s}</span></div>
+<div class="cb"><span class="mu">Fits: ${esc(p.compatibleBrands.join(', '))}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><span class="mu">★ <b style="color:#000">${p.rating}</b> (${p.reviewsCount})</span>
+<div class="pr"><b>${peso(p.price)}</b><button class="btn sm" data-a="add" data-v="${p.id}" ${p.stock<=0?'disabled':''}>${p.stock>0?'Add to cart':'Sold out'}</button></div></div></div>`}
+function grid(){return filtered().map(card).join('')||'<div class="box" style="grid-column:1/-1;text-align:center;padding:50px"><h3>No matching products</h3><p class="mu">Try different keywords or filters.</p></div>'}
+function home(){const u=me();return `
+<section class="hero"><div class="w"><div><span class="bd or">Authentic parts · Rider rewards · Davao City</span>
+<h1 style="margin:16px 0 8px">Todang <em>Shop</em></h1><div class="h" style="font-size:26px;color:var(--o);margin-bottom:12px">"Hanap mo, nandito na!"</div>
+<p>Your dependable motor shop for engine oils, spark plugs, brake pads, helmets and riding gear. Order online, earn points, then pick up in store or have it delivered.</p>
+<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><button class="btn o" data-a="tab" data-v="products">Shop the catalog</button><button class="btn g" data-a="tab" data-v="rewards">Rider Rewards${u&&u.role==='customer'?' · '+u.points+' pts':''}</button></div>
+<div class="st"><div><b>2k+</b><small>Riders served</small></div><div><b>100%</b><small>Genuine parts</small></div><div><b>4.9★</b><small>Customer rating</small></div></div></div>
+<div><img src="https://i.postimg.cc/bNMbtDkJ/27983e4e-1908-454f-bee4-8a324858e9ee.jpg?auto=format&fit=crop&w=800&q=80" alt="Todang Shop"><div style="background:#fff;color:#111;padding:12px 14px;margin-top:-4px;font-size:12px;display:flex;justify-content:space-between;gap:10px"><span><b>Visit the store</b><br>Lower B Tamugan, Marilog District, Davao City</span><span class="bd ok" style="align-self:center">Mon–Sat 8–6</span></div></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="w"><div class="box dk" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-left:4px solid var(--o)"><div><div class="h" style="font-size:24px">Join Todang Rider Rewards</div><span style="color:#bbb;font-size:13px">1 point per ₱100 spent. Unlock member discounts, ₱100 off with TODANG100, and free delivery.</span></div><button class="btn o" data-a="tab" data-v="rewards">View perks</button></div></div></section>
+<section class="sec"><div class="w"><div class="sh"><div><small>Fast search</small><h2>Shop by category</h2></div></div><div class="g4">
+${[['Engine Parts','Plugs, filters, brake pads'],['Oil & Fluids','Synthetic lubricants'],['Safety Gear','Helmets and gloves'],['Accessories','Grips, voltmeters, more']].map(c=>`<div class="cat" data-a="cat" data-v="${c[0]}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div></div></section>
+<section class="sec" style="padding-top:0"><div class="w"><div class="sh"><div><small>Featured</small><h2>Popular inventory</h2></div><button class="btn g sm" data-a="tab" data-v="products">View all</button></div><div class="g4">${S.products.slice(0,4).map(card).join('')}</div></div></section>
+<section class="sec" style="background:var(--bg2)"><div class="w"><div class="sh"><div><small>Rider feedback</small><h2>Trusted by Davao riders</h2></div></div><div class="g3">${TS.map(t=>`<div class="box"><div style="color:var(--o)">★★★★★</div><p style="margin:8px 0">"${esc(t[2])}"</p><b>${t[0]}</b> <span class="mu">· ${t[1]}</span></div>`).join('')}</div></div></section>
+<section class="sec"><div class="w"><div class="sh"><div><small>How it works</small><h2>Getting your parts</h2></div></div><div class="g4">${[['Browse & select','Find compatible parts, oil or helmets from stock.'],['Cart & coupons','Apply codes like TODANG100 for instant savings.'],['Pickup or delivery','Free shop pickup or motorcycle rider delivery.'],['Earn points','1 point for every ₱100 spent on any order.']].map((s,i)=>`<div class="box"><span class="h" style="color:var(--o);font-size:28px">0${i+1}</span><h3 style="font-size:20px;margin:4px 0">${s[0]}</h3><span class="mu">${s[1]}</span></div>`).join('')}</div></div></section>`}
+function products(){return `<div class="w sec"><h1 style="font-size:38px">Parts & spare catalog</h1><span class="mu">Filter by category or motorcycle brand compatibility.</span>
+<div class="bar"><div><label>Search</label><input id="q" placeholder="Motul, spark plug, Brembo, helmet..." value="${esc(S.q)}"></div>
+<div><label>Category</label><select data-s="cat">${['All','Engine Parts','Oil & Fluids','Safety Gear','Accessories'].map(c=>`<option ${S.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+<div><label>Brand fit</label><select data-s="brand">${['All','Honda','Yamaha','Suzuki','Kawasaki'].map(c=>`<option ${S.brand===c?'selected':''}>${c}</option>`).join('')}</select></div>
+<div><label>Sort by</label><select data-s="sort">${[['featured','Featured'],['price-low','Price: low to high'],['price-high','Price: high to low'],['rating','Highest rated']].map(c=>`<option value="${c[0]}" ${S.sort===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></div></div>
+<div class="g4" id="grid">${grid()}</div></div>`}
+function rewards(){const u=me(),pts=u&&u.role==='customer'?u.points:0,t=tier(pts);
+const cp=[['TODANG100','₱100 off','Valid on orders above ₱300.',0],['FREEDEL','Free delivery','Waives the delivery fee on delivery orders.',0],['RIDER5','5% member discount','Unlocks at Pro Street (100 pts).',100],['TUNER10','10% Master Tuner discount','Unlocks at Master Tuner (300 pts).',300]];
+return `<div class="w sec"><div class="box dk" style="border-left:4px solid var(--o)"><span class="bd or">Todang Rider Loyalty Club</span>
+<h1 style="font-size:46px;margin:10px 0">${u&&u.role==='customer'?'Your balance: <span style="color:var(--o)">'+pts+' pts</span>':'Earn points on every order'}</h1>
+${u&&u.role==='customer'?`<div style="max-width:520px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>Status: <b>${t.n}</b></span><span>${pts} / ${t.next} pts to next tier</span></div><div class="pb"><i style="width:${Math.min(100,pts/t.next*100)}%"></i></div></div>`:`<p style="color:#bbb">Log in or create a free customer account to collect points, unlock tier discounts and track your orders.</p><button class="btn o" data-a="login">Log in / Sign up</button>`}</div>
+<div class="sh" style="margin-top:36px"><div><small>Promo codes</small><h2>Available discounts</h2></div></div><div class="g4">
+${cp.map(c=>`<div class="box" style="display:flex;flex-direction:column;gap:6px"><h3 style="font-size:20px">${c[1]}</h3><span class="mu" style="flex:1">${c[2]}</span><code class="bd">${c[0]}</code><button class="btn sm ${pts>=c[3]?'':'g'}" data-a="usecode" data-v="${c[0]}">Use code</button></div>`).join('')}</div>
+<div class="sh" style="margin-top:36px"><div><small>Tiers</small><h2>Rider loyalty tiers</h2></div></div><div class="g3">
+${[['Rookie Rider','0 – 99 pts','Earn 1 point per ₱100. Access to basic promos and store pickup.'],['Pro Street','100 – 299 pts','Unlocks the 5% member code (RIDER5) on all orders.'],['Master Tuner','300+ pts','Unlocks the 10% code (TUNER10) and priority rush delivery.']].map(x=>`<div class="box ${x[0]===t.n&&pts>=0&&u&&u.role==='customer'?'':''}" style="${x[0]===t.n&&u&&u.role==='customer'?'border-color:#000':''}"><h3 style="font-size:22px">${x[0]}</h3><span class="bd or">${x[1]}</span><p class="mu">${x[2]}</p></div>`).join('')}</div></div>`}
+function orders(){const u=me();if(!u)return `<div class="w sec"><div class="box" style="text-align:center;padding:50px"><h2>Log in to see your orders</h2><p class="mu">Your order history and tracking live in your customer account.</p><button class="btn" data-a="login">Log in / Sign up</button></div></div>`;
+const list=S.orders.filter(o=>u.role!=='customer'||o.userId===u.id);
+return `<div class="w sec"><div class="sh"><div><small>Account</small><h1 style="font-size:36px">My orders</h1></div><button class="btn g sm" data-a="tab" data-v="products">New order</button></div>
+${list.length?list.map(o=>`<div class="box" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--ln);padding-bottom:10px;margin-bottom:10px"><span><b>${o.id}</b> <span class="mu">· ${o.date}</span></span><span class="bd ${o.status==='Completed'?'ok':'or'}">${o.status}</span></div>
+${o.items.map(i=>`<div style="display:flex;justify-content:space-between;padding:2px 0"><span>${esc(i.name)} <b>×${i.quantity}</b></span><span class="mu">${peso(i.price*i.quantity)}</span></div>`).join('')}
+<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)"><span class="mu">${o.ful==='pickup'?'Store pickup':'Delivery'} · ${o.pay.toUpperCase()}<br>Points earned: <b style="color:#b84a00">+${o.pts}</b></span><b class="h" style="font-size:24px">${peso(o.total)}</b></div></div>`).join(''):'<div class="box" style="text-align:center;padding:50px"><h3>No orders yet</h3><p class="mu">Items you order will show up here.</p></div>'}</div>`}
+const about=()=>`<div class="w sec" style="max-width:900px"><span class="bd or">Our story</span><h1 style="font-size:44px;margin:8px 0">About Todang Shop</h1><div class="g2" style="align-items:center"><div><p>Todang Shop started in Davao City with a simple goal: make finding genuine motorcycle parts quick and hassle-free for local riders.</p><p>From synthetic oil for your weekly maintenance to spark plugs, brake pads and helmets, we keep our promise short: <b style="color:var(--o)">"Hanap mo, nandito na!"</b></p><p class="mu">Free pickup at the shop, same or next-day delivery around Davao, and points on every order.</p></div><img style="width:100%;border-radius:6px;aspect-ratio:4/3;object-fit:cover" src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" alt="Motorcycle handlebar"></div></div>`;
+const contact=()=>`<div class="w sec"><h1 style="font-size:38px">Contact Todang Shop</h1><span class="mu">Questions about part compatibility or stock? Message us.</span><div class="g2" style="margin-top:20px;grid-template-columns:1fr 1.4fr">
+<div class="box"><h3>Store location</h3><p><b>Address</b><br><span class="mu">Lower B Tamugan, Marilog District, Davao City</span></p><p><b>Phone</b><br><span class="mu">0917-123-4567</span></p><p><b>Hours</b><br><span class="mu">Mon–Sat 8:00 AM – 6:00 PM · Closed Sunday</span></p></div>
+<form class="box" data-f="inquiry"><h3>Send an inquiry</h3><div class="f"><label>Your name</label><input name="n" required></div><div class="f"><label>Mobile or email</label><input name="c" required></div><div class="f"><label>Inquiry / bike model</label><textarea name="m" rows="3" required></textarea></div><button class="btn">Send message</button></form></div></div>`;
+
+/* ---------- admin / staff ---------- */
+function admin(){const u=me();if(!isStaff())return `<div class="w sec"><div class="box" style="text-align:center;padding:50px"><h2>Staff access only</h2><button class="btn" data-a="login">Staff / Admin login</button></div></div>`;
+const ad=u.role==='admin';if(!ad&&S.atab==='cus')S.atab='inv';
+const rev=S.orders.reduce((a,o)=>a+o.total,0),low=S.products.filter(p=>p.stock<=5).length;
+const e=S.edit,pf=e?S.products.find(p=>p.id===e):{name:'',category:'Engine Parts',price:'',stock:'',image:'',description:''};
+let body='';
+if(S.atab==='inv')body=`<div class="g2" style="grid-template-columns:${ad?'1fr 1.5fr':'1fr'};align-items:start">${ad?`<form class="box" data-f="prod"><h3>${e?'Edit product':'Add new spare part'}</h3><div class="f"><label>Title *</label><input name="name" required value="${esc(pf.name)}"></div><div class="g2"><div class="f"><label>Category</label><select name="category">${['Engine Parts','Oil & Fluids','Safety Gear','Accessories'].map(c=>`<option ${pf.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="f"><label>Price (₱) *</label><input name="price" type="number" min="0" required value="${pf.price}"></div></div><div class="f"><label>Stock</label><input name="stock" type="number" min="0" value="${pf.stock}"></div><div class="f"><label>Image URL</label><input name="image" type="url" value="${e?esc(pf.image):''}"></div><div class="f"><label>Description</label><textarea name="description" rows="2">${esc(pf.description)}</textarea></div><button class="btn">${e?'Update product':'Add to inventory'}</button> ${e?'<button type="button" class="btn g" data-a="canceledit">Cancel</button>':''}</form>`:''}
+<div class="box" style="overflow:auto"><h3>Current inventory</h3><table><tr><th>Product</th><th>Price</th><th>Stock</th><th></th></tr>${S.products.map(p=>`<tr><td style="display:flex;gap:8px;align-items:center"><img src="${esc(p.image)}" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:3px"><span>${esc(p.name)}</span></td><td><b>${peso(p.price)}</b></td><td><span class="bd ${p.stock>5?'':'or'}">${p.stock}</span></td><td style="text-align:right;white-space:nowrap"><button class="btn g sm" data-a="stk" data-v="${p.id}:-1">−</button> <button class="btn g sm" data-a="stk" data-v="${p.id}:1">+</button>${ad?` <button class="btn g sm" data-a="edit" data-v="${p.id}">Edit</button> <button class="btn g sm" data-a="del" data-v="${p.id}">Delete</button>`:''}</td></tr>`).join('')}</table></div></div>`;
+if(S.atab==='ord'){const l=S.orders.filter(o=>S.ofil==='All'||o.status===S.ofil);body=`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Customer orders</h3><select data-s="ofil" style="width:190px"><option>All</option>${ST.map(s=>`<option ${S.ofil===s?'selected':''}>${s}</option>`).join('')}</select></div>
+${l.length?l.map(o=>`<div class="box" style="margin-bottom:10px;background:var(--bg2)"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><b>${o.id}</b> <span class="mu">· ${esc(o.customer.name)} (${esc(o.customer.phone)}) · ${o.date}</span></span><select data-st="${o.id}" style="width:170px">${ST.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div><p class="mu" style="margin:8px 0 0">${o.items.map(i=>esc(i.name)+' ×'+i.quantity).join(' · ')}<br>${o.ful==='pickup'?'Pickup':'Delivery to: '+esc(o.customer.address)} · ${o.pay.toUpperCase()}${o.customer.notes?' · Bike: '+esc(o.customer.notes):''} · <b style="color:#000">${peso(o.total)}</b></p></div>`).join(''):'<p class="mu" style="text-align:center;padding:30px">No orders recorded yet.</p>'}</div>`}
+if(S.atab==='cus')body=`<div class="box" style="overflow:auto"><h3>Registered accounts</h3><table><tr><th>Name</th><th>Username</th><th>Role</th><th>Phone</th><th>Points</th></tr>${S.users.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td><span class="bd ${x.role==='customer'?'':'ok'}">${x.role}</span></td><td>${esc(x.phone||'—')}</td><td>${x.role==='customer'?x.points:'—'}</td></tr>`).join('')}</table></div>`;
+return `<div class="w sec"><div class="box dk" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-left:4px solid var(--o)"><div><span class="bd or">${ad?'Admin':'Staff'} portal</span><h1 style="font-size:34px">Todang Shop operations</h1><span style="color:#bbb;font-size:12px">Signed in as ${esc(u.name)}. ${ad?'Full access: inventory, pricing, orders and accounts.':'Staff access: update stock levels and manage order status.'}</span></div><button class="btn g sm" data-a="logout">Log out</button></div>
+<div class="g4" style="margin-top:16px">${[['Total sales',peso(rev)],['Orders',S.orders.length],['Low stock (≤5)',low],['Catalog items',S.products.length]].map(x=>`<div class="box"><span class="mu">${x[0]}</span><div class="h" style="font-size:30px">${x[1]}</div></div>`).join('')}</div>
+<div class="tb"><button class="${S.atab==='inv'?'on':''}" data-a="atab" data-v="inv">Inventory</button><button class="${S.atab==='ord'?'on':''}" data-a="atab" data-v="ord">Orders (${S.orders.length})</button>${ad?`<button class="${S.atab==='cus'?'on':''}" data-a="atab" data-v="cus">Accounts</button>`:''}</div>${body}</div>`}
+
+/* ---------- overlays ---------- */
+function loginModal(){const r=S.lmode==='register';return `<div class="ov" data-a="close"><div class="md" style="max-width:420px" data-stop><div class="mh"><h3>${r?'Create customer account':'Welcome back'}</h3><button data-a="close">×</button></div><div class="mb">
+<div class="tb" style="margin-top:0"><button class="${!r?'on':''}" data-a="lmode" data-v="login">Log in</button><button class="${r?'on':''}" data-a="lmode" data-v="register">Sign up</button></div>
+<form data-f="${r?'reg':'login'}">${r?`<div class="f"><label>Full name</label><input name="name" required></div><div class="f"><label>Mobile number</label><input name="phone" type="tel" required></div>`:''}
+<div class="f"><label>Username</label><input name="username" required autocomplete="username"></div><div class="f"><label>Password</label><input name="password" type="password" required minlength="4" autocomplete="${r?'new-password':'current-password'}"></div>
+<button class="btn" style="width:100%">${r?'Create account':'Log in'}</button></form>
+<p class="mu" style="margin:14px 0 0">${r?'New accounts are customer accounts. Staff and admin accounts are issued by the store owner.':'Customers, staff and admins all sign in here. Demo: rider / rider123 · staff / staff123 · admin / todang123'}</p></div></div></div>`}
+function cartDrawer(){const empty=!S.cart.length;return `<div class="ov r" data-a="close"><div class="dr" data-stop><div class="mh"><h3>Your cart</h3><button data-a="close">×</button></div>
+<div style="flex:1;overflow:auto;padding:0 20px">${empty?'<div style="text-align:center;padding:60px 0"><b>Your cart is empty</b><p class="mu">Browse parts, oils and accessories.</p><button class="btn" data-a="tab" data-v="products">Browse products</button></div>':S.cart.map(i=>`<div class="li"><img src="${esc(i.image)}" alt=""><div style="flex:1;min-width:0"><b style="font-size:13px">${esc(i.name)}</b><div class="mu">${i.category}</div><b>${peso(i.price*i.quantity)}</b></div><div style="text-align:right"><button class="mu" data-a="rm" data-v="${i.id}">Remove</button><br><span class="q"><button data-a="qty" data-v="${i.id}:-1">−</button><span style="padding:2px 6px">${i.quantity}</span><button data-a="qty" data-v="${i.id}:1">+</button></span></div></div>`).join('')}</div>
+${empty?'':`<div style="padding:16px 20px;border-top:1px solid var(--ln);background:var(--bg2)"><label>Promo or reward code</label><div style="display:flex;gap:6px"><input id="cc" placeholder="TODANG100, FREEDEL" style="text-transform:uppercase"><button class="btn g" data-a="coupon">Apply</button></div>
+${S.coupon?`<div class="mu" style="margin-top:6px">✓ ${S.coupon.label} <button style="color:#b00020" data-a="rmcoupon">remove</button></div>`:''}
+<div style="margin:12px 0;font-size:13px"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><b>${peso(sub())}</b></div>${disc()?`<div style="display:flex;justify-content:space-between"><span>Discount</span><b>−${peso(disc())}</b></div>`:''}<div style="display:flex;justify-content:space-between;color:#b84a00"><span>Points you will earn</span><b>+${Math.floor((sub()-disc())/100)}</b></div></div>
+<button class="btn o" style="width:100%" data-a="checkout">Proceed to checkout</button></div>`}</div></div>`}
+function checkout(){const u=me(),d=S.step;let b='';
+if(d===4&&S.last){const o=S.last;b=`<div style="text-align:center"><div class="h" style="font-size:30px">Thank you for your order</div><p class="mu">Reference: <b style="color:#000">${o.id}</b></p><div class="box" style="text-align:left;max-width:420px;margin:0 auto 14px;background:var(--bg2)"><div style="display:flex;justify-content:space-between"><span>Customer</span><b>${esc(o.customer.name)}</b></div><div style="display:flex;justify-content:space-between"><span>Fulfillment</span><b>${o.ful==='pickup'?'Store pickup':'Delivery'}</b></div><div style="display:flex;justify-content:space-between"><span>Payment</span><b>${o.pay.toUpperCase()}</b></div><div style="display:flex;justify-content:space-between;color:#b84a00"><span>Points earned</span><b>+${o.pts}</b></div><div style="display:flex;justify-content:space-between;border-top:1px solid var(--ln);margin-top:8px;padding-top:8px"><b>Total due</b><b>${peso(o.total)}</b></div></div><p class="mu">${o.ful==='pickup'?'We are preparing your order at Lower B Tamugan, Marilog District. Show your reference number when you pick up.':'Our rider team will contact you to confirm and dispatch your parts.'}</p><button class="btn" data-a="tab" data-v="orders">View my orders</button> <button class="btn g" data-a="tab" data-v="products">Keep shopping</button></div>`}
+else{const steps=['Fulfillment','Your details','Payment'];b=`<div class="stp">${steps.map((s,i)=>d===i+1?`<b>${i+1}. ${s}</b>`:`<span>${i+1}. ${s}</span>`).join('')}</div>`;
+if(d===1)b+=`<label class="opt ${S.ful==='pickup'?'on':''}" data-a="ful" data-v="pickup"><b>In-store pickup</b> <span class="bd ok">Free</span><br><span class="mu">Claim your order at Lower B Tamugan, Marilog District, Davao City.</span></label><label class="opt ${S.ful==='delivery'?'on':''}" data-a="ful" data-v="delivery"><b>Direct delivery</b> <span class="bd or">Davao area</span><br><span class="mu">Motorcycle courier to your address in Davao City or nearby.</span></label>
+${S.ful==='delivery'?`<div class="g2"><label class="opt ${S.del==='standard'?'on':''}" data-a="del" data-v="standard"><b>Standard</b> · ${peso(80)}<br><span class="mu">Same or next day</span></label><label class="opt ${S.del==='express'?'on':''}" data-a="del" data-v="express"><b>Express</b> · ${peso(150)}<br><span class="mu">Priority rush rider</span></label></div>`:''}<div style="text-align:right"><button class="btn" data-a="step" data-v="2">Next: your details</button></div>`;
+if(d===2)b+=`<form data-f="details"><div class="g2"><div class="f"><label>Full name *</label><input name="name" required value="${esc(S.info.name||u.name)}"></div><div class="f"><label>Mobile number *</label><input name="phone" type="tel" required value="${esc(S.info.phone||u.phone)}"></div></div>${S.ful==='delivery'?`<div class="f"><label>Delivery address *</label><textarea name="address" rows="2" required placeholder="House/unit no., street, barangay, landmark">${esc(S.info.address||'')}</textarea></div>`:''}<div class="f"><label>Motorcycle model / notes</label><input name="notes" placeholder="e.g. Yamaha NMAX 155" value="${esc(S.info.notes||'')}"></div><div style="display:flex;justify-content:space-between"><button type="button" class="btn g" data-a="step" data-v="1">Back</button><button class="btn">Next: payment</button></div></form>`;
+if(d===3)b+=`<div class="g2" style="align-items:start"><div>${[['cod',S.ful==='pickup'?'Cash on pickup':'Cash on delivery'],['gcash','GCash'],['maya','Maya'],['bank','Bank transfer (BDO/BPI)']].map(p=>`<label class="opt ${S.pay===p[0]?'on':''}" data-a="pay" data-v="${p[0]}" style="padding:10px 14px;margin-bottom:8px"><b>${p[1]}</b></label>`).join('')}${S.pay!=='cod'?`<div class="box mu" style="background:var(--bg2)"><b style="color:#000">Transfer details</b><br>Account name: Todang Shop Motor Parts<br>Number: 0917-123-4567<br>Show your receipt at pickup or to the rider.</div>`:''}</div>
+<div class="box" style="background:var(--bg2)"><h3 style="font-size:18px">Order summary</h3>${S.cart.map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px;gap:8px"><span>${esc(i.name)} ×${i.quantity}</span><span>${peso(i.price*i.quantity)}</span></div>`).join('')}<hr style="border:0;border-top:1px solid var(--ln)"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>${peso(sub())}</span></div>${disc()?`<div style="display:flex;justify-content:space-between"><span>Discount</span><span>−${peso(disc())}</span></div>`:''}<div style="display:flex;justify-content:space-between"><span>Fulfillment</span><span>${fee()?peso(fee()):'Free'}</span></div><div style="display:flex;justify-content:space-between;color:#b84a00"><span>Points earned</span><span>+${earn()}</span></div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-top:6px"><span>Total</span><span>${peso(total())}</span></div></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:14px"><button class="btn g" data-a="step" data-v="2">Back</button><button class="btn o" data-a="place">Confirm order</button></div>`}
+return `<div class="ov" ${d===4?'':'data-a="close"'}><div class="md" data-stop><div class="mh"><h3>${d===4?'Order confirmed':'Checkout'}</h3>${d===4?'':'<button data-a="close">×</button>'}</div><div class="mb">${b}</div></div></div>`}
+
+function shell(){const u=me(),n=S.cart.reduce((a,i)=>a+i.quantity,0);
+const tabs=[['home','Home'],['products','Parts & Catalog'],['rewards','Rider Rewards'],['orders','My Orders'],['about','About'],['contact','Contact']];if(isStaff())tabs.push(['admin',u.role==='admin'?'Admin Portal':'Staff Portal']);
+const v={home,products,rewards,orders,about,contact,admin}[S.tab]();
+return `<div class="tk"><div class="w"><span><b>Rider perks:</b> earn 1 point for every ₱100 spent</span><span>Free local pickup · Fast Davao delivery · 0917-123-4567</span></div></div>
+<header><div class="w hb"><div class="lg" data-a="tab" data-v="home"><i>T</i><div><b>TODANG SHOP</b><small>"Hanap mo, nandito na!"</small></div></div>
+<nav>${tabs.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('')}</nav>
+<div class="ra">${u?`<span class="hide mu">${esc(u.name)}${u.role==='customer'?' · <b style="color:#b84a00">'+u.points+' pts</b>':' · '+u.role}</span><button class="ib hide" data-a="logout">Log out</button>`:`<button class="ib" data-a="login">Log in</button>`}
+<button class="ib" data-a="cart" aria-label="Cart">Cart${n?`<span class="ct">${n}</span>`:''}</button>
+<select class="mob" data-s="tab" style="width:auto">${tabs.map(t=>`<option value="${t[0]}" ${S.tab===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></div></div></header>
+<main>${v}</main>
+<footer><div class="w"><div class="fg"><div><div class="lg" style="margin-bottom:8px"><i>T</i><b style="color:#fff">TODANG SHOP</b></div>Motorcycle parts, oils, riding gear and accessories in Davao City.</div>
+<div><h4>Navigate</h4><button data-a="tab" data-v="home">Home</button><button data-a="tab" data-v="products">Catalog</button><button data-a="tab" data-v="rewards">Rider Rewards</button><button data-a="tab" data-v="orders">Track orders</button></div>
+<div><h4>Visit us</h4>Lower B Tamugan, Marilog District, Davao City<br>0917-123-4567<br>Facebook: Todang Shop Official</div>
+<div><h4>Hours</h4>Mon–Sat: 8:00 AM – 6:00 PM<br>Sunday: Closed<br><button style="color:var(--o);margin-top:6px" data-a="${isStaff()?'tab':'login'}" data-v="admin">Staff login</button></div></div>
+<div style="border-top:1px solid #222;margin-top:26px;padding-top:14px;font-size:12px">© ${new Date().getFullYear()} Todang Shop. All rights reserved.</div></div></footer>
+${S.drawer?cartDrawer():''}${S.modal==='login'?loginModal():''}${S.modal==='checkout'?checkout():''}${S.toast?`<div class="tg ${S.toast.e?'er':''}">${esc(S.toast.m)}</div>`:''}`}
+function draw(){const y=window.scrollY,a=document.activeElement&&document.activeElement.id;$('#app').innerHTML=shell();window.scrollTo(0,y);if(a){const e=document.getElementById(a);if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}}
+
+/* ---------- actions ---------- */
+function afterLogin(u){S.modal=null;S.tab=u.role==='customer'?S.tab:'admin';if(S.tab==='admin'&&!isStaff())S.tab='home';toast('Welcome, '+u.name)}
+const A={
+tab:v=>{S.tab=v;S.drawer=false;S.modal=null;if(v==='admin'&&!isStaff()){S.modal='login'}window.scrollTo(0,0)},
+cat:v=>{S.cat=v;S.tab='products';window.scrollTo(0,0)},
+add:addCart,cart:()=>{S.drawer=true},close:()=>{S.drawer=false;if(S.step!==4)S.modal=null},
+login:()=>{S.modal='login';S.lmode='login';S.drawer=false},lmode:v=>{S.lmode=v},
+logout:()=>{S.me=null;S.coupon=null;if(S.tab==='admin'||S.tab==='orders')S.tab='home';save();toast('You have been logged out')},
+usecode:v=>{if(!S.cart.length){S.tab='products';return toast('Add items to your cart first, then apply '+v)}applyCoupon(v);S.drawer=true},
+coupon:()=>applyCoupon($('#cc').value),rmcoupon:()=>{S.coupon=null},
+qty:v=>{const[i,d]=v.split(':');qty(i,+d)},rm:v=>{S.cart=S.cart.filter(x=>x.id!==v)},
+checkout:()=>{if(!me()){S.drawer=false;S.modal='login';return toast('Please log in or sign up to place an order')}if(me().role!=='customer')return toast('Staff accounts cannot place customer orders. Use a customer account.',1);S.drawer=false;S.modal='checkout';S.step=1},
+ful:v=>{S.ful=v;if(v==='pickup'&&S.coupon&&S.coupon.type==='free'){}},del:v=>{S.del=v},pay:v=>{S.pay=v},step:v=>{S.step=+v},
+place:()=>{const u=me(),o={id:'TDG-'+Math.floor(100000+Math.random()*900000),userId:u.id,date:new Date().toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}),items:S.cart.map(i=>({id:i.id,name:i.name,price:i.price,quantity:i.quantity})),sub:sub(),disc:disc(),fee:fee(),total:total(),pts:earn(),ful:S.ful,del:S.ful==='delivery'?S.del:null,pay:S.pay,customer:{...S.info},status:'Pending'};
+ S.products=S.products.map(p=>{const c=S.cart.find(i=>i.id===p.id);return c?{...p,stock:Math.max(0,p.stock-c.quantity)}:p});u.points+=o.pts;S.orders.unshift(o);S.last=o;S.cart=[];S.coupon=null;S.step=4;save()},
+atab:v=>{S.atab=v},canceledit:()=>{S.edit=null},edit:v=>{S.edit=v;window.scrollTo(0,0)},
+del_:()=>{},stk:v=>{const[i,d]=v.split(':');const p=S.products.find(x=>x.id===i);p.stock=Math.max(0,p.stock+ +d);save()},
+};
+A.del=function(v){if(S.modal==='checkout'){S.del=v;return}if(!confirm('Delete this product from the catalog?'))return;S.products=S.products.filter(p=>p.id!==v);S.cart=S.cart.filter(c=>c.id!==v);save();toast('Product removed')};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;if(t.hasAttribute('data-stop')===false&&t.classList.contains('ov')&&e.target!==t)return;const a=t.dataset.a;if(!A[a])return;if(a==='close'&&e.target.closest('[data-stop]')&&!e.target.closest('button[data-a="close"]'))return;A[a](t.dataset.v);save();draw()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const g=$('#grid');if(g)g.innerHTML=grid()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s){S[t.dataset.s]=t.value;if(t.dataset.s==='tab')window.scrollTo(0,0);draw()}else if(t.dataset.st){const o=S.orders.find(x=>x.id===t.dataset.st);o.status=t.value;save();toast('Order '+o.id+' marked '+t.value)}});
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+ if(f==='login'){const u=S.users.find(x=>x.username.toLowerCase()===d.username.trim().toLowerCase()&&x.password===d.password);if(!u)return toast('Incorrect username or password',1);S.me=u.id;save();afterLogin(u);draw()}
+ if(f==='reg'){const un=d.username.trim().toLowerCase();if(S.users.some(x=>x.username.toLowerCase()===un))return toast('That username is already taken',1);const u={id:'u'+Date.now(),role:'customer',username:un,password:d.password,name:d.name.trim(),phone:d.phone.trim(),points:0};S.users.push(u);S.me=u.id;save();afterLogin(u);draw()}
+ if(f==='details'){S.info=d;S.step=3;draw()}
+ if(f==='inquiry'){e.target.reset();toast('Thanks! Your message was sent. We will get back to you shortly.')}
+ if(f==='prod'){const x={name:d.name.trim(),category:d.category,price:parseFloat(d.price),stock:parseInt(d.stock,10)||0,description:d.description||'Quality motorcycle spare part.'};if(S.edit){S.products=S.products.map(p=>p.id===S.edit?{...p,...x,image:d.image||p.image}:p);toast('Product updated')}else{S.products.unshift({id:'p'+Date.now(),...x,rating:5,reviewsCount:1,compatibleBrands:['Honda','Yamaha'],image:d.image||P0[0].image});toast('Product added to inventory')}S.edit=null;save();draw()}});
+draw();
+    </script>
+</body>
+</html>
